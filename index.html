@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cricket Logo — HTML/CSS</title>
+    <style>
+      :root {
+        --bg: #f3f4f6;
+        --ball: #d93025;
+        --accent: #0f766e;
+        --white: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      .wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      /* Ball */
+      .ball {
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 25%, #ff6b6b, var(--ball));
+        display: grid;
+        place-items: center;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+        border: 6px solid var(--white);
+        position: relative;
+        overflow: visible;
+        transform-origin: center;
+        animation: dropIn 700ms cubic-bezier(0.22, 0.9, 0.27, 1) both;
+      }
+      /* seam using pseudo elements */
+      .ball::before,
+      .ball::after {
+        content: "";
+        position: absolute;
+        width: 72%;
+        height: 14px;
+        left: 14%;
+        top: 50%;
+        transform-origin: center;
+        filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.05));
+        border-radius: 12px;
+        background: linear-gradient(
+          90deg,
+          var(--white),
+          rgba(255, 255, 255, 0.9)
+        );
+      }
+      .ball::before {
+        transform: translateY(-14px) rotate(-18deg);
+        box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+      }
+      .ball::after {
+        transform: translateY(14px) rotate(18deg);
+        box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.06);
+      }
+
+      /* stitching dashes */
+      .stitch {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        gap: 6px;
+        transform: scale(0.9);
+      }
+      .stitch span {
+        width: 8px;
+        height: 2px;
+        background: var(--ball);
+        display: inline-block;
+        border-radius: 2px;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+      /* rotate group to match seam angles */
+      .stitch.group1 {
+        transform: translateY(-18px) rotate(-18deg);
+      }
+      .stitch.group2 {
+        transform: translateY(18px) rotate(18deg);
+      }
+
+      /* Title */
+      h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #0f172a;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        opacity: 0;
+        animation: fadeIn 500ms 420ms forwards;
+      }
+
+      /* Button */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 22px;
+        border-radius: 28px;
+        border: 0;
+        background: linear-gradient(180deg, var(--accent), #055f52);
+        color: var(--white);
+        font-weight: 600;
+        cursor: pointer;
+        transform: translateY(10px) scale(0.98);
+        opacity: 0;
+        box-shadow: 0 10px 20px rgba(2, 6, 23, 0.08);
+        transition: transform 180ms ease, box-shadow 180ms ease;
+        animation: pop 450ms 900ms cubic-bezier(0.22, 0.9, 0.27, 1) forwards;
+      }
+      .btn:active {
+        transform: translateY(12px) scale(0.97);
+      }
+      .btn:hover {
+        box-shadow: 0 14px 28px rgba(2, 6, 23, 0.12);
+        transform: translateY(0) scale(1.02);
+      }
+
+      /* small icon in button */
+      .btn .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ffd54d;
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06);
+      }
+
+      /* Info text */
+      .info {
+        font-size: 0.95rem;
+        color: #334155;
+        margin-top: 0.5rem;
+        text-align: center;
+        opacity: 0;
+        animation: fadeIn 600ms 1.2s forwards;
+      }
+
+      /* Animations */
+      @keyframes dropIn {
+        0% {
+          transform: translateY(-120px) scale(0.6);
+          opacity: 0;
+        }
+        70% {
+          transform: translateY(12px) scale(1.03);
+        }
+        100% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes pop {
+        to {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* responsive */
+      @media (max-width: 420px) {
+        .ball {
+          width: 96px;
+          height: 96px;
+        }
+        h1 {
+          font-size: 1.1rem;
+        }
+        .btn {
+          padding: 10px 16px;
+        }
+        .info {
+          font-size: 0.85rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" role="main" aria-labelledby="logo-title">
+      <div class="ball" aria-hidden="true">
+        <div class="stitch group1">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="stitch group2">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <h1 id="logo-title">Cricket Mania</h1>
+
+      <button
+        class="btn"
+        id="startBtn"
+        aria-label="Start Match"
+        href="https://gplinks.co/XSOwVzL5"
+      >
+        <span class="dot" aria-hidden="true"></span>
+        Start Match
+      </button>
+
+      <p class="info">Complete all the steps and watch live match</p>
+    </main>
+
+    <script>
+      // small interaction: button pulse when clicked and then open new page
+      const btn = document.getElementById("startBtn");
+      btn.addEventListener("click", () => {
+        btn.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(0.96)" },
+            { transform: "scale(1)" },
+          ],
+          { duration: 220, easing: "ease-out" }
+        );
+
+        // open new page after short delay
+        setTimeout(() => {
+          window.open("newpage.html", "_blank"); // change URL as needed
+        }, 250);
+      });
+    </script>
+  </body>
+</html>
